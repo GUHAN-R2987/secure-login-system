@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Factor Verification — Secure Login App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Two-factor verification</h1>
+    <p class="subtitle">Enter the 6-digit code from your authenticator app, or a backup code.</p>
+
+    <div id="message" class="message"></div>
+
+    <form id="verify-form" novalidate>
+      <label for="code">Authentication code</label>
+      <input type="text" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required />
+
+      <button type="submit" id="submit-btn">Verify</button>
+    </form>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="twofactor-verify.js"></script>
+</body>
+</html>

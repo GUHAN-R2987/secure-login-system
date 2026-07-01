@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Secure Login App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Dashboard</h1>
+    <p class="subtitle" id="welcome-text">Loading…</p>
+
+    <div id="message" class="message"></div>
+
+    <div class="dashboard-row">
+      <span>Two-factor authentication</span>
+      <span id="twofa-badge" class="badge">Loading…</span>
+    </div>
+
+    <div id="twofa-setup-section" style="display: none">
+      <div class="qr-wrap">
+        <img id="qr-image" alt="Scan this QR code with your authenticator app" />
+      </div>
+      <p class="policy-hint">Or enter this key manually: <span id="manual-key"></span></p>
+
+      <label for="setup-code">Enter the 6-digit code to confirm</label>
+      <input type="text" id="setup-code" inputmode="numeric" />
+      <button id="confirm-setup-btn">Confirm & Enable 2FA</button>
+    </div>
+
+    <div id="backup-codes-section" style="display: none">
+      <p class="subtitle">Save these backup codes somewhere safe. Each can be used once if you lose access to your authenticator app.</p>
+      <div class="backup-codes" id="backup-codes-list"></div>
+    </div>
+
+    <button id="toggle-2fa-btn" style="margin-bottom: 10px">Enable Two-Factor Authentication</button>
+    <button id="logout-btn" style="background: transparent; border: 1px solid var(--border);">Log Out</button>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
